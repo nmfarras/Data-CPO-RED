@@ -1,0 +1,33 @@
+﻿BACA SAYA
+=========
+
+Paket ini berisi hasil review usulan penelitian "Implikasi Kebijakan Renewable Energy Directive Uni Eropa
+terhadap Ekspor CPO Indonesia ke Pasar Uni Eropa", beserta sumber, data, dan file olahan pendukungnya.
+Disusun 14 Desember 2026.
+
+ISI FOLDER
+----------
+01_Draf_Komentar           Draf usulan penelitian dengan 117 komentar review (Bab 1-3, daftar pustaka).
+                           Buka dengan Microsoft Word atau OnlyOffice; komentar tampil di panel samping.
+                           Isi naskah tidak diubah; semua usulan ada di komentar.
+02_Daftar_Pustaka_Tambahan Entri lengkap untuk sumber yang dikutip di komentar tetapi belum ada di
+                           Daftar Pustaka, serta koreksi beberapa entri yang sudah ada.
+03_Referensi               Salinan sumber (PDF dan halaman web yang disimpan). Lihat README.txt di dalamnya.
+04_Data                    Data yang mudah dibaca (panel_cpo_red.xlsx) dan data mentah hasil unduhan
+                           (UN Comtrade, World Bank, Eurostat). Lihat README.txt di dalamnya.
+05_EViews                  Data siap olah, program, dan panduan EViews (PANDUAN_EVIEWS.txt) untuk
+                           analisis versi rencana Bab 3 apa adanya.
+06_Excel                   File Excel pengolahan data dan grafik. Lihat README.txt di dalamnya.
+
+URUTAN YANG DISARANKAN
+----------------------
+1. Baca komentar di draf (01). Beberapa komentar memerlukan keputusan dosen pembimbing, terutama
+   periode penelitian dan pilihan negara (lihat komentar di subbab 3.2).
+2. Tambahkan entri dari Daftar Pustaka Tambahan (02) sesuai sumber yang dipakai.
+3. Setelah keputusan periode dan negara jelas, jalankan analisis di EViews dengan panduan di 05.
+   Jika keputusan berbeda dari rencana Bab 3 saat ini, data dan program perlu disesuaikan.
+
+CATATAN
+-------
+- Angka dalam komentar tentang data perdagangan dihitung dari UN Comtrade (diakses 13 Desember 2026);
+  datanya ada di 04_Data.

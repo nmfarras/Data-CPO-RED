@@ -1,0 +1,45 @@
+initSwiperHistory();
+
+function initSwiperHistory() {
+    $('.swiper').each(function () {
+        let id = $(this).attr('id');
+        createSwiper('#' + id);
+    });
+}
+
+function createSwiper(swiperId) {
+    var last_slide = $(swiperId +' .swiper-slide').length - 1;
+    new Swiper(swiperId, {
+        slidesPerView: 'auto',
+        spaceBetween: 0,
+        //grabCursor: true,
+        freeMode: true,
+        allowTouchMove: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev'
+        },
+        initialSlide: last_slide,
+        breakpoints: {
+            1200: {
+                slidesPerView: 6.5
+            },
+            1020: {
+                slidesPerView: 6.5
+            },
+            750: {
+                slidesPerView: 5.5
+            },
+            640: {
+                slidesPerView: 4.5
+            },
+            480: {
+                slidesPerView: 3.5
+            }
+        },
+        a11y: {
+            prevSlideMessage: 'Previous month',
+            nextSlideMessage: 'Next month'
+        }
+    });
+}

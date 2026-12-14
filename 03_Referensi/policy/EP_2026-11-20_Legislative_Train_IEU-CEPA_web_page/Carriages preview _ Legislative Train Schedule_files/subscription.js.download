@@ -1,0 +1,64 @@
+
+var entityId, entityType, token;
+
+function openThemeSubscriptionModal(themeId){
+    entityId = themeId;
+    $("#entityId").val(themeId);
+    $("#modalSubscribe").modal();
+}
+
+$("#subscriptionForm").on('submit', (e) => {
+    e.preventDefault();
+    var form = $('#subscriptionForm'), url = form.attr("action");
+    evostrap.loading(true)
+    $("#modalSubscribe").modal('hide');
+    $.ajax({
+        type: "POST",
+        contentType: "application/json",
+        url: url,
+        data: JSON.stringify(
+            {
+                "email": $("#email").val(),
+                "entityId": $("#entityId").val(),
+                "entityType": $("#entityType").val()
+            }),
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+            evostrap.loading(false);
+            $("#modalSubscribeInfo").modal();
+        },
+        error: function (e) {
+            evostrap.loading(false);
+            $("#errorModal #errorMessage").html("<p>Error</p>")
+            $("#errorModal").modal();
+        }
+    });
+});
+
+function openDeleteSubscriptionModal( t, type, entId) {
+    token = t;
+    entityType = type;
+    entityId = entId;
+    $("#modalDeleteSubscription").modal();
+}
+
+function deleteSubscription(token, entityType, entityId) {
+    $("#modalDeleteSubscription").modal('hide');
+    evostrap.loading(true);
+    $.ajax({
+        type: "DELETE",
+        url: "./delete?token=" + token + "&entityType=" + entityType +"&entityId=" + entityId,
+        success: function (data) {
+            evostrap.loading(false);
+            $("#subscriptionList").replaceWith(data);
+        },
+        error: function (e) {
+            evostrap.loading(false);
+            $("#errorModal #errorMessage").html("<p>Error</p>")
+            $("#errorModal").modal();
+        }
+    });
+}
+
+

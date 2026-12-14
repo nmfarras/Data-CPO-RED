@@ -1,0 +1,201 @@
+@import "navigation.css";
+@import "modal.css";
+@import "table.css";
+@import "search-card.css";
+@import "timetable.css";
+@import "introduction.css";
+@import "./fonts/OpenSansCondensed/v15/font.css";
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+body[data-loading-box=true]:after { z-index: 1029 }
+
+main {
+    flex: 1 0 auto;
+}
+
+textarea {
+    resize: none;
+}
+
+abbr[data-original-title], abbr[title] {
+    text-decoration: none;
+}
+
+.separator.border-warning:after {
+    border-color: #d27904;
+}
+
+.text-underline {
+    text-decoration: underline;
+}
+
+.separator.border-grey:after {
+    border-color: #9e9e9e;
+}
+
+.separator.border-black:after {
+    border-color: #000!important;
+}
+
+.btn-glossary {
+    height: 42px;
+}
+
+.btn-glossary > a {
+    position: fixed;
+    bottom: 40px;
+    z-index: 1000;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, .2);
+    background: white;
+    color: #000;
+    padding: 0.375rem 0.75rem
+}
+
+.btn-glossary > a:focus {
+    box-shadow: 0 0 0 0.2rem rgb(243 204 29 / 1);
+}
+
+i.icon-compass:after {
+    content: '';
+    background: url(./../images/explore-24px.svg);
+    height: 24px;
+    width: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+.icon-update {
+    background: url(./../images/update-24px.svg);
+    height: 24px;
+    width: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.icon-update-white {
+    background: url(./../images/update-24px-white.svg);
+    height: 24px;
+    width: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.btn-dark:hover .icon-update-white {
+    background: url(./../images/update-24px.svg);
+}
+
+.btn-dark:hover .erpl_icon-trash-white:after {
+    background-position: -150px -511px;
+}
+
+.icon-info {
+    background: url(./../images/info-24px.svg);
+    height: 24px;
+    width: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.btn-train-info {
+    border: none;
+    padding: .375em .5em;
+    margin-left: .5em;
+    background-color: transparent;
+}
+
+
+.btn-border-none {
+    padding: 0;
+    border: none;
+    background: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.erpl_social-share-horizontal a {
+    background-color: transparent;
+}
+
+/* overriding evostrap color for Legislative initiatives */
+
+.text-white-50 {
+    color: hsla(0,0%,100%,0.8)!important;
+}
+
+.btn-outline-secondary {
+    color: hsla(0,0%,100%,0.8)!important;
+}
+
+/* ************************* */
+
+/*Featured*/
+@media (max-width: 639px){
+    .card-table {
+        width: 100%;
+    }
+}
+
+#featured-sc >ul>li {
+    list-style: none!important;
+}
+
+/*Schedule*/
+@media (min-width: 1019px){
+    .table .thead-light th {
+        max-width: 70px;
+    }
+}
+
+
+
+/*accordion focus*/
+
+#accordion .card-header .btn-link:focus {
+    box-shadow: 0 0 0 0.2rem rgba(60,119,189,.25)!important;
+}
+
+/* ORGAN */
+.erpl_badge-organ {
+    color: #fff;
+    border: 1px solid #fff;
+}
+.erpl_badge-organ:hover {
+    color: #fffb01;
+    border: 1px solid #fffb01
+}
+
+/* Expand Collapse - arrow */
+button.btn-outline-primary[data-toggle="collapse"]:hover i.erpl_icon.erpl_icon-arrow-bottom-dark:after,
+button.btn-outline-warning[data-toggle="collapse"]:hover i.erpl_icon.erpl_icon-arrow-bottom-dark:after,
+button.btn-outline-primary[data-toggle="collapse"]:active i.erpl_icon.erpl_icon-arrow-bottom-dark:after,
+button.btn-outline-warning[data-toggle="collapse"]:active i.erpl_icon.erpl_icon-arrow-bottom-dark:after {
+    background-position: -175px -11px;
+}
+button[data-toggle="collapse"][aria-expanded="true"] i.erpl_icon.erpl_icon-arrow-bottom-dark:after {
+    transform: rotate(180deg);
+}
+
+.spinner {
+    background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzkyIiBoZWlnaHQ9IjE3OTIiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDE3OTIgMTc5MiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZD0iTTUyNiAxMzk0YzAgMzUuMy0xMi41IDY1LjUtMzcuNSA5MC41UzQzMy4zIDE1MjIgMzk4IDE1MjJjLTM0LjcgMC02NC43LTEyLjctOTAtMzhzLTM4LTU1LjMtMzgtOTBjMC0zNS4zIDEyLjUtNjUuNSAzNy41LTkwLjVzNTUuMi0zNy41IDkwLjUtMzcuNSA2NS41IDEyLjUgOTAuNSAzNy41IDM3LjUgNTUuMiAzNy41IDkwLjV6bTQ5OCAyMDZjMCAzNS4zLTEyLjUgNjUuNS0zNy41IDkwLjVTOTMxLjMgMTcyOCA4OTYgMTcyOHMtNjUuNS0xMi41LTkwLjUtMzcuNS0zNy41LTU1LjItMzcuNS05MC41IDEyLjUtNjUuNSAzNy41LTkwLjUgNTUuMi0zNy41IDkwLjUtMzcuNSA2NS41IDEyLjUgOTAuNSAzNy41IDM3LjUgNTUuMiAzNy41IDkwLjV6TTMyMCA4OTZjMCAzNS4zLTEyLjUgNjUuNS0zNy41IDkwLjVTMjI3LjMgMTAyNCAxOTIgMTAyNHMtNjUuNS0xMi41LTkwLjUtMzcuNVM2NCA5MzEuMyA2NCA4OTZzMTIuNS02NS41IDM3LjUtOTAuNVMxNTYuNyA3NjggMTkyIDc2OHM2NS41IDEyLjUgOTAuNSAzNy41UzMyMCA4NjAuNyAzMjAgODk2em0xMjAyIDQ5OGMwIDM0LjctMTIuNyA2NC43LTM4IDkwcy01NS4zIDM4LTkwIDM4Yy0zNS4zIDAtNjUuNS0xMi41LTkwLjUtMzcuNXMtMzcuNS01NS4yLTM3LjUtOTAuNSAxMi41LTY1LjUgMzcuNS05MC41IDU1LjItMzcuNSA5MC41LTM3LjUgNjUuNSAxMi41IDkwLjUgMzcuNSAzNy41IDU1LjIgMzcuNSA5MC41ek01NTggMzk4YzAgNDQtMTUuNyA4MS43LTQ3IDExM3MtNjkgNDctMTEzIDQ3LTgxLjctMTUuNy0xMTMtNDctNDctNjktNDctMTEzIDE1LjctODEuNyA0Ny0xMTMgNjktNDcgMTEzLTQ3IDgxLjcgMTUuNyAxMTMgNDcgNDcgNjkgNDcgMTEzem0xMTcwIDQ5OGMwIDM1LjMtMTIuNSA2NS41LTM3LjUgOTAuNXMtNTUuMiAzNy41LTkwLjUgMzcuNS02NS41LTEyLjUtOTAuNS0zNy41LTM3LjUtNTUuMi0zNy41LTkwLjUgMTIuNS02NS41IDM3LjUtOTAuNSA1NS4yLTM3LjUgOTAuNS0zNy41IDY1LjUgMTIuNSA5MC41IDM3LjUgMzcuNSA1NS4yIDM3LjUgOTAuNXptLTY0MC03MDRjMCA1My4zLTE4LjcgOTguNy01NiAxMzZzLTgyLjcgNTYtMTM2IDU2LTk4LjctMTguNy0xMzYtNTYtNTYtODIuNy01Ni0xMzYgMTguNy05OC43IDU2LTEzNlM4NDIuNyAwIDg5NiAwczk4LjcgMTguNyAxMzYgNTYgNTYgODIuNyA1NiAxMzZ6bTUzMCAyMDZjMCA2Mi0yMiAxMTQuOC02NiAxNTguNXMtOTYuNyA2NS41LTE1OCA2NS41Yy02MiAwLTExNC44LTIxLjgtMTU4LjUtNjUuNVMxMTcwIDQ2MCAxMTcwIDM5OGMwLTYxLjMgMjEuOC0xMTQgNjUuNS0xNThzOTYuNS02NiAxNTguNS02NmM2MS4zIDAgMTE0IDIyIDE1OCA2NnM2NiA5Ni43IDY2IDE1OHoiIHN0eWxlPSJmaWxsOiNmZmZiMDEiLz48L3N2Zz4=);
+    background-size: 100%;
+}
+
+.es_select .es_select-body ul.es_select-options li.es_select-options-item.disabled {
+    font-weight: bold;
+    color: white;
+}
+
+/*content details links*/
+.details a {
+    color: #f3f4f4;
+    text-decoration: underline;
+}
+.details a:hover {
+    color: #fffb01;
+}

@@ -1,0 +1,166 @@
+﻿PANDUAN ANALISIS REGRESI DATA PANEL DENGAN EVIEWS: VERSI RENCANA APA ADANYA
+===========================================================================
+
+Panduan ini untuk analisis versi rencana Bab 3 apa adanya. Isinya: metode, perangkat lunak, dan langkah menjalankan analisis di EViews sampai menghasilkan tabel Bab 4.
+
+Angka pembanding di bagian 7 dihitung dengan Python memakai estimator yang sama, dan sudah dicocokkan dengan gretl. Hasil EViews wajib dipakai sebagai hasil resmi dan dilampirkan; angka di bagian 7 dipakai sebagai pembanding.
+
+1. Metode yang dipakai
+----------------------
+
+Versi ini menjalankan rencana Bab 3 persis seperti tertulis, termasuk ketidaksempurnaannya. Metodenya hanya yang disebut di Bab 3.
+
+Model (Bab 3, subbab 3.4.1), bentuk linier:
+
+    Yjt = a0 + a1 Xjt + a2 GDPjt + a3 ERjt + a4 PXjt + a5 REDIjt + a6 REDIIjt + a7 REDIIIjt + ujt
+
+Data: 5 negara (Belanda, Spanyol, Italia, Jerman, Belgia) × 2006–2025, dari catatan impor negara tujuan. Volume Belanda 2009 dan Belgia 2025 kosong, sehingga n = 98.
+
+Tahap | Isi | Alat uji (sesuai Bab 3)
+1. Estimasi tiga model | CEM, FEM, REM | Kuadrat terkecil. REM diperkirakan gagal: 5 negara, 8 koefisien
+2. Pemilihan model | CEM vs FEM; REM vs FEM | Uji Chow; uji Hausman (tidak dapat dilakukan karena REM gagal)
+3. Uji asumsi pada model terpilih | Heteroskedastisitas, autokorelasi, multikolinearitas, normalitas | Glejser; Durbin-Watson; R² tinggi tetapi banyak variabel tidak signifikan; Jarque-Bera
+4. Perbaikan model | GLS (Gujarati, 2004) | GLS weights: Cross-section weights
+5. Uji signifikansi dan hipotesis | R², uji F, uji t; hipotesis X1–X7 | –
+6. Analisis lanjutan | RED II per negara, karena hasil RED II berlawanan dengan analisis deskriptif | Dummy RED II × negara, uji t
+
+Pengaturan penting:
+
+- Tanpa efek periode. Dummy RED sama untuk semua negara pada tahun yang sama, sehingga efek periode tidak boleh dipakai.
+- Dummy RED kumulatif: REDI = 1 sejak 2010, REDII = 1 sejak 2019, REDIII = 1 sejak 2024.
+- Sel kosong tetap kosong. Volume dan harga Belanda 2009 serta Belgia 2025 dibiarkan kosong, bukan diisi nol.
+
+2. Perangkat lunak
+------------------
+
+Perangkat lunak | Kegunaan | File
+Microsoft Excel | Pengolahan data dan grafik, sesuai pernyataan Bab 3 | panel_rencana.xlsx (data siap olah); olah_data_excel.xlsx (di folder 06_Excel: pengolahan data 5 negara dengan rumus, Tabel 4.3–4.5, Gambar 4.1, dan grafik Bab 1 Gambar 5–8)
+EViews (disarankan versi 10 atau lebih baru) | Estimasi dan pengujian model | panel_rencana.xlsx, analisis_rencana.prg
+gretl (gratis) | Padanan EViews; hasilnya sama | Tidak disertakan dalam paket ini; minta bila tidak ada EViews
+
+3. File di folder ini
+---------------------
+
+File | Isi
+panel_rencana.xlsx | Sheet data: 5 negara × 20 tahun. Data sumber: negara, tahun, y, x, gdp, idr_per_usd, eur_per_usd, ihk_j, ihk_idn. Kolom berjudul abu-abu berisi rumus Excel: idr_per_eur, er, px, redi, redii, rediii (hasilnya tersimpan, sehingga EViews dapat langsung mengimpornya). Sheet keterangan menjelaskan setiap seri.
+analisis_rencana.prg | Program EViews yang menjalankan seluruh tahapan sekaligus
+panel_rencana_eurostat.xlsx, analisis_rencana_eurostat.prg | Data dan program yang sama, tetapi volume Belanda 2009 diisi dari Eurostat Comext (n = 99). Lihat bagian 9.
+olah_data_excel.xlsx (folder 06_Excel) | Pengolahan data versi ini dengan rumus Excel, Tabel 4.3–4.5 (sheet Tabel periode), Gambar 4.1, dan grafik Bab 1 (Gambar 5–8).
+
+4. Cara A: menjalankan program
+------------------------------
+
+1. Salin folder 05_EViews ke komputer yang memiliki EViews.
+2. Buka analisis_rencana.prg dengan Notepad. Ubah baris cd "D:Amadataeviews" menjadi alamat folder 05_EViews di komputer Anda, misalnya cd "C:kirim_ama05_EViews".
+3. Di EViews: File > Open > Programs…, pilih analisis_rencana.prg, lalu klik Run.
+4. Pada jendela Run, isi Maximum errors before halting = 20, lalu OK. Dua baris (REM dan uji Hausman) memang diperkirakan gagal, dan pesan galatnya menjadi bagian dari hasil.
+5. Buka hasil_rencana.wf1. Semua persamaan (eq_…), tabel (tab_…), grafik (gbr4_1, gbr_residual_prediksi), dan skalar (dw_cem, r2_cem, dw_gls) ada di sana. File tabel_rencana_*.rtf dapat dibuka di Word. Grafik juga disimpan sebagai gbr4_1_rencana.png dan gbr_residual_prediksi_rencana.png.
+
+5. Cara B: langkah melalui menu
+-------------------------------
+
+1. Impor dan struktur panel:
+    - File > Open > Foreign Data as Workfile…, pilih panel_rencana.xlsx, sheet data, lalu Finish.
+    - Proc > Structure/Resize Current Page…, pilih Dated Panel. Cross-section ID series: negara; Date series: tahun; lalu OK.
+    - Quick > Sample…, isi 2006 2025.
+2. Statistik deskriptif: buka grup y x gdp er px, lalu View > Descriptive Stats > Common Sample (Tabel 4.2).
+3. Estimasi: Quick > Estimate Equation…, lalu ketik y c x gdp er px redi redii rediii.
+    - CEM: Cross-section None. Simpan sebagai eq_cem.
+    - FEM: Cross-section Fixed. Simpan sebagai eq_fem.
+    - REM: Cross-section Random, metode bawaan. EViews akan menolak karena jumlah cross-section tidak mencukupi. Catat pesan galat tersebut; inilah hasil yang dilaporkan di subbab 4.3.1.
+4. Uji Chow: eq_fem > View > Fixed/Random Effects Testing > Redundant Fixed Effects – Likelihood Ratio (Tabel 4.7). Hasilnya tidak menolak H0, sehingga CEM terpilih.
+5. Uji Hausman: tidak dapat dilakukan karena REM gagal.
+6. Uji asumsi pada CEM:
+    - Glejser: eq_cem > Proc > Make Residual Series, beri nama res_cem. Buat abs_res_cem = @abs(res_cem), lalu estimasi abs_res_cem c x gdp er px redi redii rediii tanpa efek (Tabel 4.8).
+    - Durbin-Watson: baca pada output eq_cem, lalu bandingkan dengan dL = 1.522 dan dU = 1.826.
+    - Multikolinearitas: baca R² dan jumlah variabel yang tidak signifikan pada eq_cem.
+    - Normalitas: eq_cem > View > Residual Diagnostics > Histogram – Normality Test.
+7. GLS: estimasi ulang y c x gdp er px redi redii rediii dengan Cross-section None dan GLS Weights: Cross-section weights. Simpan sebagai eq_gls (Tabel 4.10 dan 4.11).
+8. RED II per negara:
+    - Buat redii_bel = redii*(negara="BEL"), dan seterusnya untuk DEU, ESP, ITA, dan NLD.
+    - Estimasi y c x gdp er px redi rediii redii_bel redii_deu redii_esp redii_ita redii_nld seperti langkah 7 (Tabel 4.12).
+9. Grafik:
+    - Gambar 4.1: buat y_ribu = y/1000, buka seri tersebut, lalu View > Graph…, pilih Line & Symbol. Pada Panel options pilih Combined cross sections, sehingga kelima negara tampil dalam satu grafik. Tahun yang kosong tampil sebagai garis terputus.
+    - Residual terhadap nilai prediksi (CEM): buat yhat_cem = y - res_cem, buka yhat_cem dan res_cem sebagai grup (urutan ini), lalu View > Graph…, pilih Scatter. Pola yang melebar atau menyempit menandakan heteroskedastisitas.
+    - Histogram residual: sudah tersedia pada langkah 6 (Histogram – Normality Test), bersama nilai Jarque-Bera.
+    - Untuk menyimpan grafik: klik Freeze, lalu Proc > Save graph to disk…, pilih PNG.
+
+6. Dari output EViews ke tabel Bab 4
+------------------------------------
+
+Nomor tabel di bawah mengikuti usulan susunan Bab 4; sesuaikan dengan nomor tabel di Bab 4 Anda.
+
+Output EViews | Bab 4 versi rencana apa adanya
+tab_deskriptif | Tabel 4.2
+eq_cem, eq_fem; galat eq_rem | Tabel 4.6 dan teks 4.3.1
+tab_chow | Tabel 4.7
+eq_glejser | Tabel 4.8
+dw_cem, r2_cem, tab_normalitas | Teks 4.3.3 dan Tabel 4.9
+eq_gls, dw_gls, tab_normalitas_gls | Tabel 4.10, 4.11, dan teks 4.3.4–4.3.6
+eq_redii_negara | Tabel 4.12
+gbr4_1 | Gambar 4.1
+gbr_residual_prediksi, tab_normalitas | Pelengkap teks 4.3.3 (heteroskedastisitas dan normalitas); dapat dimasukkan ke lampiran
+
+Tabel 4.1 (pengkodean dummy) dan Tabel 4.3–4.5 (rata-rata per periode) dihitung di Excel, bukan dari EViews; Tabel 4.3–4.5 ada di sheet Tabel periode pada olah_data_excel.xlsx. Lampirkan output EViews di lampiran.
+
+7. Angka pembanding
+-------------------
+
+CEM, FEM, dan uji Chow seharusnya sama persis. Model GLS boleh sedikit berbeda, tetapi arah dan signifikansinya seharusnya sama. Semua angka di bawah juga dihasilkan ulang oleh gretl.
+
+Variabel | CEM koef. (prob.) | FEM koef. (prob.) | CEM + GLS koef. (prob.)
+C | 163,106.29 (0.1741) | 228,700.92 (0.2287) | 163,310.56 (0.1307)
+x | 0.001215 (0.0000) | 0.001168 (0.0000) | 0.001228 (0.0000)
+gdp | −0.3734 (0.5986) | −2.1707 (0.6137) | −0.5185 (0.4711)
+er | 4.3472 (0.6167) | 4.8466 (0.5824) | 3.0038 (0.6966)
+px | −261.0084 (0.0000) | −258.6208 (0.0000) | −230.9094 (0.0000)
+redi | 9,170.19 (0.7283) | 16,167.20 (0.5574) | 2,455.14 (0.9174)
+redii | 41,648.65 (0.0028) | 37,977.48 (0.0135) | 36,169.01 (0.0028)
+rediii | 13,157.57 (0.5817) | 8,261.69 (0.7353) | 16,056.15 (0.4409)
+R² / adj. R² | 0.9663 / 0.9637 | 0.9678 / 0.9637 | 0.9677 / 0.9652 (weighted)
+F | 369.071 | 234.820 | 385.063
+Durbin-Watson | 1.2017 | 1.2983 | 1.2684 (weighted); 1.1754 (unweighted)
+
+- Chow: F = 0.9624 (4, 86), prob. 0.4325; chi-square = 4.2912 (d.f. 4), prob. 0.3680. CEM terpilih.
+- Glejser (prob.): x 0.0000; gdp 0.0084; er 0.0005; px 0.3390; redi 0.0007; redii 0.0245; rediii 0.1903. F = 6.351 (prob. 0.0000).
+- Jarque-Bera CEM: 13.658 (prob. 0.0011). Setelah GLS: 7.463 (prob. 0.0240) bila memakai residual berbobot, atau 26.670 (prob. 0.0000) bila memakai residual tanpa bobot.
+- RED II per negara, koefisien (prob.): Belanda 42,065.98 (0.1712); Spanyol 74,043.04 (0.0005); Italia 34,493.67 (0.0560); Jerman 20,651.99 (0.2381); Belgia 16,443.73 (0.4969).
+
+8. Jika terjadi error
+---------------------
+
+Pesan atau gejala | Penyebab dan solusi
+REM: "insufficient number of cross-sections" atau sejenisnya | Memang diperkirakan. Laporkan sebagai hasil (subbab 4.3.1). Uji Hausman juga tidak dapat dilakukan.
+Error pada pagestruct | Lakukan langkah 1 Cara B secara manual, lalu jalankan sisa program.
+Jumlah observasi bukan 98, atau angka CEM/FEM berbeda dari bagian 7 | Pastikan sel y dan px untuk Belanda 2009 dan Belgia 2025 kosong, bukan nol, dan sampelnya 2006–2025.
+Uji Chow di EViews Anda memilih FEM | Ganti eq_cem menjadi eq_fem di bagian 4–6 program, dan tambahkan (cx=f) pada eq_glejser, eq_gls, dan eq_redii_negara.
+"Near singular matrix" | Ada dummy yang konstan di sampel, atau efek periode aktif.
+save(t=rtf) error | Opsional. Salin tabel dari hasil_rencana.wf1 ke Word.
+save(t=png) error, atau panel=combine tidak dikenal | Opsional. Buat grafik melalui menu (Cara B langkah 9) dari hasil_rencana.wf1.
+
+9. Versi data Eurostat (volume Belanda 2009)
+--------------------------------------------
+
+UN Comtrade hanya memuat nilai impor Belanda tahun 2009, tanpa volume. Basis data perdagangan Uni Eropa, Eurostat Comext (dataset DS-045409), memuat volumenya, yaitu 768,056.9 ton. Untuk tahun 2006–2012, volume impor Belanda dari Indonesia di Eurostat dan UN Comtrade sama persis. Data mentahnya ada di folder 04_Data/mentah/eurostat.
+
+- Data dan program: panel_rencana_eurostat.xlsx dan analisis_rencana_eurostat.prg. Langkahnya sama dengan bagian 4–5; ganti nama file data dan program, dan pakai dL = 1.525 (n = 99).
+
+Angka pembanding (n = 99)
+
+Variabel | CEM koef. (prob.) | FEM koef. (prob.) | CEM + GLS koef. (prob.)
+C | 146,811.46 (0.2331) | 248,248.42 (0.2024) | 158,114.83 (0.1454)
+x | 0.001227 (0.0000) | 0.001171 (0.0000) | 0.001238 (0.0000)
+gdp | −0.1898 (0.7937) | −2.9402 (0.5039) | −0.3761 (0.6010)
+er | 5.4584 (0.5409) | 5.9174 (0.5123) | 3.0858 (0.6902)
+px | −264.1089 (0.0000) | −260.7213 (0.0000) | −231.2620 (0.0000)
+redi | 4,149.00 (0.8782) | 12,756.64 (0.6511) | −728.15 (0.9756)
+redii | 43,160.62 (0.0025) | 40,280.39 (0.0105) | 37,305.35 (0.0021)
+rediii | 12,817.34 (0.6019) | 8,374.21 (0.7383) | 16,434.68 (0.4322)
+R² / adj. R² | 0.9653 / 0.9626 | 0.9670 / 0.9628 | 0.9672 / 0.9647 (weighted)
+F | 361.270 | 231.438 | 383.334
+Durbin-Watson | 1.2470 | 1.3536 | 1.2964 (weighted); 1.2269 (unweighted)
+
+- Chow: F = 1.1123 (4, 87), prob. 0.3560; chi-square = 4.9376 (d.f. 4), prob. 0.2938. CEM terpilih.
+- Glejser: F = 6.975 (prob. 0.0000); 5 dari 7 variabel signifikan.
+- Jarque-Bera CEM: 12.432 (prob. 0.0020). Setelah GLS: 6.831 (prob. 0.0329) bila memakai residual berbobot, atau 25.880 (prob. 0.0000) bila memakai residual tanpa bobot.
+- RED II per negara, koefisien (prob.): Belanda 40,306.54 (0.2050); Spanyol 75,928.28 (0.0003); Italia 36,112.39 (0.0470); Jerman 21,295.39 (0.2226); Belgia 17,227.17 (0.4846).
